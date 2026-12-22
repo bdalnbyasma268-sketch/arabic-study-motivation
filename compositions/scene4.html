@@ -1,0 +1,853 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-Black.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('assets/fonts/jetbrains-mono-400-latin.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      color: #F6F1E7;
+      overflow: hidden;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .s4-ar {
+      letter-spacing: 0 !important;
+      font-kerning: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    #s4-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(52, 168, 116, 0.10) 0%, rgba(11, 15, 20, 0) 54%),
+        radial-gradient(circle at 35% 42%, rgba(229, 154, 40, 0.10) 0%, rgba(11, 15, 20, 0) 58%),
+        #0B0F14;
+      z-index: 0;
+    }
+
+    /* Top Header Band (Title-Safe x: 160..1760, y: 84..204) */
+    #s4-header-band {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 78px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 5;
+    }
+
+    #s4-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    #s4-chapter-tag {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #E59A28;
+      margin-bottom: 6px;
+    }
+
+    #s4-section-title {
+      margin: 0;
+      padding-top: 0.14em;
+      padding-bottom: 0.16em;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.32;
+      color: #F6F1E7;
+    }
+
+    .s4-word {
+      display: inline-block;
+      margin-left: 12px;
+    }
+
+    .s4-word-amber {
+      color: #E59A28;
+    }
+
+    /* Multiplier Metric Card (+37x) */
+    #s4-mult-card {
+      background-color: #131A22;
+      border: 1.5px solid rgba(247, 195, 95, 0.36);
+      border-radius: 18px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    #s4-mult-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+    }
+
+    #s4-mult-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #F6F1E7;
+    }
+
+    #s4-mult-sub {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 19px;
+      line-height: 1.4;
+      color: #B8AFA0;
+    }
+
+    #s4-mult-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 1.05;
+      color: #F7C35F;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+      min-width: 162px;
+      text-align: left;
+    }
+
+    /* Main Diagram Card (x: 160..1760, y: 222..982 -> 1600x760) */
+    #s4-chart-card {
+      position: absolute;
+      left: 160px;
+      top: 222px;
+      width: 1600px;
+      height: 760px;
+      background-color: #131A22;
+      border: 1.5px solid #1C2632;
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    #s4-chart-svg {
+      position: absolute;
+      inset: 0;
+      width: 1600px;
+      height: 760px;
+      z-index: 2;
+    }
+
+    /* Milestone Callout Badges (HTML dir="rtl" for razor-sharp Arabic shaping, zero collisions) */
+    .s4-node-label {
+      position: absolute;
+      background-color: rgba(11, 15, 20, 0.94);
+      border: 1.5px solid rgba(229, 154, 40, 0.42);
+      border-radius: 14px;
+      padding: 10px 18px;
+      z-index: 6;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .s4-node-day {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.35;
+      color: #E59A28;
+    }
+
+    .s4-node-desc {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.35;
+      color: #F6F1E7;
+    }
+
+    /* Exact non-overlapping coordinates matched to Nodes (170,554), (510,490), (850,366), (1360,106) */
+    #s4-label-1 {
+      left: 64px;
+      top: 432px;
+      width: 220px;
+    }
+
+    #s4-label-2 {
+      left: 382px;
+      top: 360px;
+      width: 244px;
+    }
+
+    #s4-label-3 {
+      left: 682px;
+      top: 228px;
+      width: 258px;
+      border-color: rgba(247, 195, 95, 0.52);
+    }
+
+    #s4-label-3 .s4-node-day {
+      color: #F7C35F;
+    }
+
+    #s4-label-4 {
+      left: 996px;
+      top: 48px;
+      width: 296px;
+      border-color: #34A874;
+      background-color: rgba(11, 15, 20, 0.96);
+    }
+
+    #s4-label-4 .s4-node-day {
+      color: #34A874;
+    }
+
+    /* X-Axis Day Ticks (below baseline y=606) */
+    .s4-axis-tick {
+      position: absolute;
+      top: 624px;
+      width: 140px;
+      text-align: center;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: #B8AFA0;
+      z-index: 5;
+    }
+
+    #s4-tick-1 { left: 100px; }
+    #s4-tick-2 { left: 440px; }
+    #s4-tick-3 { left: 780px; }
+    #s4-tick-4 { left: 1290px; color: #34A874; }
+
+    /* Bottom Legend Strip (y=688, completely clear of bars & ticks) */
+    #s4-legend-strip {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 684px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      z-index: 5;
+      border-top: 1px solid #1C2632;
+      padding-top: 12px;
+    }
+
+    .s4-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    #s4-leg-random {
+      color: #B8AFA0;
+    }
+
+    #s4-leg-compound {
+      color: #F6F1E7;
+    }
+
+    #s4-swatch-dashed {
+      width: 40px;
+      height: 0;
+      border-top: 3px dashed #8E887E;
+      display: inline-block;
+    }
+
+    #s4-swatch-solid {
+      width: 40px;
+      height: 5px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #34A874, #E59A28);
+      display: inline-block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4" data-width="1920" data-height="1080" data-fps="30" dir="rtl" lang="ar">
+    <div id="s4-bg" data-layout-ignore></div>
+
+    <!-- Top Header Band -->
+    <div id="s4-header-band" class="s4-ar">
+      <div id="s4-title-group">
+        <span id="s4-chapter-tag">المشهد الرابع • برهانُ الاستمرارية</span>
+        <h1 id="s4-section-title">
+          <span id="s4-hw1" class="s4-word">أثرُ</span>
+          <span id="s4-hw2" class="s4-word s4-word-amber">التراكمِ</span>
+          <span id="s4-hw3" class="s4-word">اليومي</span>
+        </h1>
+      </div>
+
+      <div id="s4-mult-card">
+        <div id="s4-mult-meta">
+          <span id="s4-mult-title">تراكمُ الإتقان</span>
+          <span id="s4-mult-sub">١ ساعة يومياً × ٣٠ يوماً</span>
+        </div>
+        <div id="s4-mult-digits">+1x</div>
+      </div>
+    </div>
+
+    <!-- Diagram Card -->
+    <div id="s4-chart-card" class="s4-ar" data-hold>
+      <svg id="s4-chart-svg" viewBox="0 0 1600 760">
+        <defs>
+          <linearGradient id="s4-curve-grad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#E59A28" />
+            <stop offset="58%" stop-color="#F7C35F" />
+            <stop offset="100%" stop-color="#34A874" />
+          </linearGradient>
+          <linearGradient id="s4-area-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#34A874" stop-opacity="0.18" />
+            <stop offset="60%" stop-color="#E59A28" stop-opacity="0.07" />
+            <stop offset="100%" stop-color="#131A22" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Subtle Horizontal Grid Lines & Baseline -->
+        <g id="s4-grid-axes">
+          <line x1="110" y1="146" x2="1490" y2="146" stroke="#1C2632" stroke-width="1.5" />
+          <line x1="110" y1="261" x2="1490" y2="261" stroke="#1C2632" stroke-width="1.5" />
+          <line x1="110" y1="376" x2="1490" y2="376" stroke="#1C2632" stroke-width="1.5" />
+          <line x1="110" y1="491" x2="1490" y2="491" stroke="#1C2632" stroke-width="1.5" />
+          <line x1="110" y1="606" x2="1490" y2="606" stroke="#6E6A63" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Flat Erratic Study Baseline (Dashed Comparison) -->
+        <path
+          id="s4-erratic-line"
+          d="M 170 574 Q 340 554 510 582 T 850 568 T 1190 580 L 1360 572"
+          fill="none"
+          stroke="#6E6A63"
+          stroke-width="3"
+          stroke-dasharray="10 10"
+          stroke-linecap="round"
+          opacity="0.48"
+        />
+
+        <!-- 8 Cumulative Growth Bars (Baseline y=606) -->
+        <g id="s4-bars-early">
+          <rect id="s4-bar-1" x="142" y="562" width="56" height="44" rx="8" fill="#E59A28" fill-opacity="0.42" stroke="#E59A28" stroke-width="1.5" />
+          <rect id="s4-bar-2" x="312" y="538" width="56" height="68" rx="8" fill="#E59A28" fill-opacity="0.44" stroke="#E59A28" stroke-width="1.5" />
+          <rect id="s4-bar-3" x="482" y="502" width="56" height="104" rx="8" fill="#E59A28" fill-opacity="0.48" stroke="#E59A28" stroke-width="1.5" />
+          <rect id="s4-bar-4" x="652" y="450" width="56" height="156" rx="8" fill="#F0AD3E" fill-opacity="0.48" stroke="#F0AD3E" stroke-width="1.5" />
+          <rect id="s4-bar-5" x="822" y="380" width="56" height="226" rx="8" fill="#F7C35F" fill-opacity="0.50" stroke="#F7C35F" stroke-width="1.5" />
+        </g>
+        <g id="s4-bars-peak">
+          <rect id="s4-bar-6" x="992" y="294" width="56" height="312" rx="8" fill="#7AB86B" fill-opacity="0.46" stroke="#7AB86B" stroke-width="1.5" />
+          <rect id="s4-bar-7" x="1162" y="198" width="56" height="408" rx="8" fill="#48B071" fill-opacity="0.50" stroke="#48B071" stroke-width="1.5" />
+          <rect id="s4-bar-8" x="1332" y="114" width="56" height="492" rx="8" fill="#34A874" fill-opacity="0.58" stroke="#34A874" stroke-width="2" />
+        </g>
+
+        <!-- Soft Illuminated Area Under Final Curve -->
+        <path
+          id="s4-curve-area"
+          d="M 170 554 C 290 540, 395 518, 510 490 C 630 460, 740 422, 850 366 C 1020 280, 1190 192, 1360 106 L 1360 606 L 170 606 Z"
+          fill="url(#s4-area-grad)"
+          opacity="0"
+        />
+
+        <!-- 3 Progressive Curve Edges (Nodes -> Edges -> Labels) -->
+        <path
+          id="s4-edge-1"
+          d="M 170 554 C 290 540, 395 518, 510 490"
+          fill="none"
+          stroke="#E59A28"
+          stroke-width="5"
+          stroke-linecap="round"
+          pathLength="1"
+          stroke-dasharray="1 1.2"
+          stroke-dashoffset="1.1"
+        />
+        <path
+          id="s4-edge-2"
+          d="M 510 490 C 630 460, 740 422, 850 366"
+          fill="none"
+          stroke="#F7C35F"
+          stroke-width="5"
+          stroke-linecap="round"
+          pathLength="1"
+          stroke-dasharray="1 1.2"
+          stroke-dashoffset="1.1"
+        />
+        <path
+          id="s4-edge-3"
+          d="M 850 366 C 1020 280, 1190 192, 1360 106"
+          fill="none"
+          stroke="url(#s4-curve-grad)"
+          stroke-width="5.5"
+          stroke-linecap="round"
+          pathLength="1"
+          stroke-dasharray="1 1.2"
+          stroke-dashoffset="1.1"
+        />
+
+        <!-- 4 Milestone Nodes -->
+        <g id="s4-node-1">
+          <circle cx="170" cy="554" r="15" fill="#131A22" stroke="#E59A28" stroke-width="4" />
+          <circle cx="170" cy="554" r="6" fill="#F7C35F" />
+        </g>
+
+        <g id="s4-node-2">
+          <circle cx="510" cy="490" r="15" fill="#131A22" stroke="#E59A28" stroke-width="4" />
+          <circle cx="510" cy="490" r="6" fill="#F7C35F" />
+        </g>
+
+        <g id="s4-node-3">
+          <circle cx="850" cy="366" r="16" fill="#131A22" stroke="#F7C35F" stroke-width="4" />
+          <circle cx="850" cy="366" r="6.5" fill="#F7C35F" />
+        </g>
+
+        <g id="s4-node-4">
+          <circle id="s4-summit-halo" cx="1360" cy="106" r="34" fill="#34A874" opacity="0.24" />
+          <circle cx="1360" cy="106" r="19" fill="#131A22" stroke="#34A874" stroke-width="5" />
+          <circle cx="1360" cy="106" r="8" fill="#F7C35F" />
+        </g>
+
+        <!-- Traveling Golden Spark Dot -->
+        <circle id="s4-spark" cx="170" cy="554" r="9" fill="#F7C35F" opacity="0" />
+      </svg>
+
+      <!-- 4 Milestone Callout Cards -->
+      <div id="s4-label-1" class="s4-node-label">
+        <div class="s4-node-day">اليوم ١</div>
+        <div class="s4-node-desc">نقطةُ البداية</div>
+      </div>
+
+      <div id="s4-label-2" class="s4-node-label">
+        <div class="s4-node-day">الأسبوع ١</div>
+        <div class="s4-node-desc">عادةٌ ثابتة</div>
+      </div>
+
+      <div id="s4-label-3" class="s4-node-label">
+        <div class="s4-node-day">اليوم ١٥</div>
+        <div class="s4-node-desc">وضوحٌ وسرعة</div>
+      </div>
+
+      <div id="s4-label-4" class="s4-node-label">
+        <div class="s4-node-day">اليوم ٣٠ • القمَّة</div>
+        <div class="s4-node-desc">إتقانٌ راسخٌ وثقة</div>
+      </div>
+
+      <!-- X-Axis Ticks -->
+      <div id="s4-tick-1" class="s4-axis-tick">اليوم ١</div>
+      <div id="s4-tick-2" class="s4-axis-tick">الأسبوع ١</div>
+      <div id="s4-tick-3" class="s4-axis-tick">اليوم ١٥</div>
+      <div id="s4-tick-4" class="s4-axis-tick">اليوم ٣٠</div>
+
+      <!-- Bottom Legend -->
+      <div id="s4-legend-strip">
+        <div id="s4-leg-random" class="s4-legend-item">
+          <span id="s4-swatch-dashed"></span>
+          <span>مذاكرةٌ عشوائيةٌ متقطعة</span>
+        </div>
+        <div id="s4-leg-compound" class="s4-legend-item">
+          <span id="s4-swatch-solid"></span>
+          <span>ساعةُ تركيزٍ يوميةٍ متراكمة</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const multEl = document.getElementById("s4-mult-digits");
+      const sparkEl = document.getElementById("s4-spark");
+
+      // Exact cubic Bezier sampler along the 3 curve segments so the traveling spark hugs the curve 100% deterministically
+      function cubicAt(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        return (
+          u * u * u * p0 +
+          3 * u * u * t * p1 +
+          3 * u * t * t * p2 +
+          t * t * t * p3
+        );
+      }
+
+      const segs = [
+        { x: [170, 290, 395, 510], y: [554, 540, 518, 490] },
+        { x: [510, 630, 740, 850], y: [490, 460, 422, 366] },
+        { x: [850, 1020, 1190, 1360], y: [366, 280, 192, 106] },
+      ];
+
+      function pointOnCurve(progress) {
+        const clamped = Math.max(0, Math.min(1, progress));
+        const scaled = clamped * 3;
+        const idx = Math.min(2, Math.floor(scaled));
+        const localT = scaled - idx;
+        const s = segs[idx];
+        return {
+          x: cubicAt(s.x[0], s.x[1], s.x[2], s.x[3], localT),
+          y: cubicAt(s.y[0], s.y[1], s.y[2], s.y[3], localT),
+        };
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // 0.00s - 0.55s: Stage, Card, Header, and Erratic Baseline
+      tl.fromTo(
+        "#s4-chart-card",
+        { opacity: 0, scale: 0.96 },
+        { opacity: 1, scale: 1, duration: 0.48, ease: "power4.out" },
+        0.04
+      );
+      tl.fromTo(
+        "#s4-chapter-tag",
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        0.08
+      );
+      tl.fromTo(
+        "#s4-hw1",
+        { opacity: 0, y: 18, filter: "blur(5px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+        0.14
+      );
+      tl.fromTo(
+        "#s4-hw2",
+        { opacity: 0, y: 18, filter: "blur(5px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+        0.22
+      );
+      tl.fromTo(
+        "#s4-hw3",
+        { opacity: 0, y: 18, filter: "blur(5px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" },
+        0.30
+      );
+      tl.fromTo(
+        "#s4-mult-card",
+        { opacity: 0, y: -14, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" },
+        0.24
+      );
+      tl.fromTo(
+        ["#s4-erratic-line", "#s4-legend-strip"],
+        { opacity: 0 },
+        { opacity: 1, duration: 0.45, ease: "power2.out" },
+        0.35
+      );
+      tl.fromTo(
+        ["#s4-tick-1", "#s4-tick-2", "#s4-tick-3", "#s4-tick-4"],
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.36, stagger: 0.08, ease: "power3.out" },
+        0.35
+      );
+
+      // STEP 1 (0.80s — exact sync with pop.ogg #1): Node 1 -> Bar 1 -> Label 1
+      tl.fromTo(
+        "#s4-node-1",
+        { opacity: 0, scale: 0.5, svgOrigin: "170 554" },
+        { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.5)" },
+        0.80
+      );
+      tl.fromTo(
+        "#s4-bar-1",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.45, ease: "power4.out" },
+        0.84
+      );
+      tl.fromTo(
+        "#s4-label-1",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        1.02
+      );
+
+      // STEP 2 (1.38s - 2.30s): Node 2 -> Bars 2,3 + Edge 1 -> Label 2
+      tl.fromTo(
+        "#s4-node-2",
+        { opacity: 0, scale: 0.5, svgOrigin: "510 490" },
+        { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.5)" },
+        1.48
+      );
+      tl.fromTo(
+        "#s4-bar-2",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.45, ease: "power4.out" },
+        1.38
+      );
+      tl.fromTo(
+        "#s4-bar-3",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.45, ease: "power4.out" },
+        1.52
+      );
+      tl.fromTo(
+        "#s4-edge-1",
+        { strokeDashoffset: 1.1 },
+        { strokeDashoffset: 0, duration: 0.65, ease: "power2.inOut" },
+        1.50
+      );
+      tl.fromTo(
+        "#s4-label-2",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        1.98
+      );
+
+      // STEP 3 (2.35s - 3.30s): Node 3 -> Bars 4,5 + Edge 2 -> Label 3
+      tl.fromTo(
+        "#s4-node-3",
+        { opacity: 0, scale: 0.5, svgOrigin: "850 366" },
+        { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.5)" },
+        2.42
+      );
+      tl.fromTo(
+        "#s4-bar-4",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.46, ease: "power4.out" },
+        2.35
+      );
+      tl.fromTo(
+        "#s4-bar-5",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.46, ease: "power4.out" },
+        2.49
+      );
+      tl.fromTo(
+        "#s4-edge-2",
+        { strokeDashoffset: 1.1 },
+        { strokeDashoffset: 0, duration: 0.72, ease: "power2.inOut" },
+        2.45
+      );
+      tl.fromTo(
+        "#s4-label-3",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        2.98
+      );
+
+      // STEP 4 (3.32s - 4.20s — lands on Day 30 summit at exact pop.ogg #2 localT = 4.20s!)
+      tl.fromTo(
+        "#s4-bar-6",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.50, ease: "power4.out" },
+        3.32
+      );
+      tl.fromTo(
+        "#s4-bar-7",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.52, ease: "power4.out" },
+        3.50
+      );
+      tl.fromTo(
+        "#s4-bar-8",
+        { scaleY: 0, opacity: 0, transformOrigin: "50% 100%" },
+        { scaleY: 1, opacity: 1, duration: 0.56, ease: "power4.out" },
+        3.68
+      );
+      tl.fromTo(
+        "#s4-edge-3",
+        { strokeDashoffset: 1.1 },
+        { strokeDashoffset: 0, duration: 0.88, ease: "power2.inOut" },
+        3.32
+      );
+      tl.fromTo(
+        "#s4-node-4",
+        { opacity: 0, scale: 0.45, svgOrigin: "1360 106" },
+        { opacity: 1, scale: 1, duration: 0.44, ease: "back.out(1.5)" },
+        4.18
+      );
+      tl.fromTo(
+        "#s4-curve-area",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.65, ease: "power2.out" },
+        4.18
+      );
+      tl.fromTo(
+        "#s4-label-4",
+        { opacity: 0, y: 14, scale: 0.95 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: "power4.out" },
+        4.22
+      );
+
+      // Traveling Golden Spark locked onto the 3 progressive edge draws + Compound Multiplier (+1x -> +37x)
+      const sparkSeg1 = { t: 0 };
+      const sparkSeg2 = { t: 0 };
+      const sparkSeg3 = { t: 0 };
+      const countState = { val: 1 };
+
+      function placeSpark(segIdx, localT) {
+        const s = segs[segIdx];
+        const x = cubicAt(s.x[0], s.x[1], s.x[2], s.x[3], localT);
+        const y = cubicAt(s.y[0], s.y[1], s.y[2], s.y[3], localT);
+        sparkEl.setAttribute("cx", x.toFixed(1));
+        sparkEl.setAttribute("cy", y.toFixed(1));
+      }
+
+      tl.fromTo(
+        "#s4-spark",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.16, ease: "power2.out" },
+        1.48
+      );
+      tl.fromTo(
+        sparkSeg1,
+        { t: 0 },
+        {
+          t: 1,
+          duration: 0.65,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            placeSpark(0, sparkSeg1.t);
+          },
+        },
+        1.50
+      );
+      tl.fromTo(
+        sparkSeg2,
+        { t: 0 },
+        {
+          t: 1,
+          duration: 0.72,
+          ease: "power2.inOut",
+          immediateRender: false,
+          onUpdate: function () {
+            placeSpark(1, sparkSeg2.t);
+          },
+        },
+        2.45
+      );
+      tl.fromTo(
+        sparkSeg3,
+        { t: 0 },
+        {
+          t: 1,
+          duration: 0.88,
+          ease: "power2.inOut",
+          immediateRender: false,
+          onUpdate: function () {
+            placeSpark(2, sparkSeg3.t);
+          },
+        },
+        3.32
+      );
+      tl.fromTo(
+        countState,
+        { val: 1 },
+        {
+          val: 37,
+          duration: 3.36,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            multEl.textContent = "+" + String(Math.round(countState.val)) + "x";
+          },
+        },
+        0.84
+      );
+
+      // Focus + Context (diagram-animation): dim earlier SVG nodes, edges & bars to 0.40 when summit lands!
+      tl.fromTo(
+        ["#s4-bars-early", "#s4-node-1", "#s4-node-2", "#s4-node-3", "#s4-edge-1", "#s4-edge-2"],
+        { opacity: 1 },
+        { opacity: 0.40, duration: 0.45, ease: "power2.out", immediateRender: false },
+        4.35
+      );
+
+      // Gentle summit halo breath during comprehension hold (text stays 100% motionless!)
+      tl.fromTo(
+        "#s4-summit-halo",
+        { scale: 1.0, opacity: 0.24, svgOrigin: "1360 106" },
+        { scale: 1.32, opacity: 0.36, duration: 2.4, ease: "sine.inOut" },
+        4.60
+      );
+      tl.fromTo(
+        "#s4-summit-halo",
+        { scale: 1.32, opacity: 0.36, svgOrigin: "1360 106" },
+        { scale: 1.05, opacity: 0.24, duration: 2.4, ease: "sine.inOut", immediateRender: false },
+        7.00
+      );
+
+      // Clean exit before cut at 10.7s (10.36s -> 10.64s)
+      tl.fromTo(
+        ["#s4-header-band", "#s4-chart-card"],
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -12, duration: 0.26, ease: "power3.in", immediateRender: false },
+        10.36
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene4"] = tl;
+    })();
+  </script>
+</template>

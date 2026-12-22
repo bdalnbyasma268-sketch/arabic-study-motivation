@@ -1,0 +1,12 @@
+{
+  "name": "arabic-study-motivation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نَبْضُ الإِنجاز — فيلم موشن جرافيك سينمائي تحفيزي عن المذاكرة باللغة العربية",
+  "scripts": {
+    "lint": "hyperframes lint",
+    "check": "hyperframes check",
+    "preview": "hyperframes preview",
+    "render": "hyperframes render --fps 30 --quality delivery -o final_output.mp4"
+  }
+}

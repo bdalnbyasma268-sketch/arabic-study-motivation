@@ -1,0 +1,5 @@
+.hyperframes/
+node_modules/
+assets/audio/music_bed.wav
+.DS_Store
+*.log

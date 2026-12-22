@@ -1,0 +1,20 @@
+# Audio & Sound Design Credits — نَبْضُ الإِنجاز (Arabic Study Motivation)
+
+## Voiceover
+- Arabic Voiceover: Generated via Gemini API TTS (`gemini-3.8-flash-tts`, Voice: `Charon`, 48 kHz Stereo PCM 16-bit)
+
+## Music Bed (`assets/audio/music_bed.wav`)
+- "Your Breath" by Eugenio Mininni (Mixkit #634)
+  Source: https://mixkit.co/free-stock-music/
+  License: Mixkit Stock Music Free License (https://mixkit.co/license/#musicFree — checked 2026-12-10: allows YouTube, social media, education, online video; standalone redistribution prohibited; raw MP3 not committed)
+
+## Sound Effects (`assets/audio/sfx/` — Creative Commons 0 / Public Domain)
+- `whoosh.ogg`: "Whoosh" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0 1.0
+- `click.ogg`: "Classic Click" by adh.dreaming (https://freesound.org/people/adh.dreaming/sounds/671105/), CC0 1.0
+- `pop.ogg`: "POP SFX Neutral" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0 1.0
+- `tick.ogg`: "Click / Tick" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0 1.0
+- `riser.ogg`: "Cinematic Riser #3 subtle" by BeaconStudio (https://freesound.org/people/BeaconStudio/sounds/859482/), CC0 1.0
+- `impact.ogg`: "soft_impact3" by peoplearehappy (https://freesound.org/people/peoplearehappy/sounds/841274/), CC0 1.0
+
+## Sound-Pass Methodology
+- Measured beat-sync & EBU R128 loudness pass inspired by @Voxyz_ai (https://x.com/Voxyz_ai/status/2109358372873183564)

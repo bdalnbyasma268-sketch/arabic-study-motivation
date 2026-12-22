@@ -1,0 +1,598 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-Black.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      color: #F6F1E7;
+      overflow: hidden;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .s2-ar {
+      letter-spacing: 0 !important;
+      font-kerning: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    #s2-bg-dark {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      z-index: 0;
+    }
+
+    #s2-lamp-ambient {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 32% 38%, rgba(229, 154, 40, 0.16) 0%, rgba(11, 15, 20, 0) 66%);
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* Left Visual Stage: Toggle Switch + Desk Lamp + Illuminated Open Book */
+    #s2-visual-stage {
+      position: absolute;
+      left: 115px;
+      top: 84px;
+      width: 760px;
+      height: 850px;
+      z-index: 3;
+    }
+
+    #s2-toggle-card {
+      position: absolute;
+      left: 150px;
+      top: 16px;
+      width: 460px;
+      background-color: #131A22;
+      border: 1.5px solid #1C2632;
+      border-radius: 20px;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+    }
+
+    #s2-toggle-label {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #F6F1E7;
+    }
+
+    #s2-toggle-svg {
+      width: 148px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    #s2-lamp-svg {
+      position: absolute;
+      left: 0;
+      top: 118px;
+      width: 760px;
+      height: 720px;
+      z-index: 3;
+    }
+
+    /* Right Typography Stage */
+    #s2-copy-stage {
+      position: absolute;
+      right: 160px;
+      top: 175px;
+      width: 820px;
+      z-index: 5;
+    }
+
+    #s2-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #131A22;
+      border: 1px solid rgba(229, 154, 40, 0.32);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #E59A28;
+    }
+
+    #s2-myth-row {
+      margin-top: 34px;
+      display: block;
+    }
+
+    #s2-myth-box {
+      position: relative;
+      display: inline-block;
+      padding: 4px 2px;
+    }
+
+    #s2-myth-text {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1.4;
+      color: #9A9387;
+    }
+
+    #s2-strike-bar {
+      position: absolute;
+      right: 0;
+      left: 0;
+      top: 52%;
+      height: 4px;
+      border-radius: 2px;
+      background-color: #E59A28;
+    }
+
+    #s2-hero-title {
+      margin: 18px 0 0 0;
+      padding-top: 0.20em;
+      padding-bottom: 0.22em;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-weight: 900;
+      font-size: 74px;
+      line-height: 1.34;
+      color: #F6F1E7;
+    }
+
+    .s2-word {
+      display: inline-block;
+      margin-left: 16px;
+    }
+
+    .s2-word-amber {
+      color: #E59A28;
+    }
+
+    #s2-subcopy {
+      margin: 18px 0 0 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.55;
+      color: #B8AFA0;
+      max-width: 760px;
+    }
+
+    /* Official Branded Lower-Third #1 (MOTION.md Section 5: right: 96px; bottom: 108px) */
+    #s2-lt-wrap {
+      position: absolute;
+      right: 96px;
+      bottom: 108px;
+      z-index: 8;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    #s2-lt-bar {
+      width: 5px;
+      background-color: #E59A28;
+      flex-shrink: 0;
+    }
+
+    #s2-lt-panel {
+      background-color: rgba(19, 26, 34, 0.92);
+      border: 1px solid rgba(229, 154, 40, 0.24);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 16px 28px 18px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      min-width: 510px;
+    }
+
+    #s2-lt-title-mask {
+      overflow: hidden;
+      padding-top: 0.20em;
+      padding-bottom: 0.26em;
+    }
+
+    #s2-lt-title {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.35;
+      color: #F6F1E7;
+    }
+
+    #s2-lt-role {
+      margin: 4px 0 0 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.50;
+      color: #E59A28;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2" data-width="1920" data-height="1080" data-fps="30" dir="rtl" lang="ar">
+    <div id="s2-bg-dark" data-layout-ignore></div>
+    <div id="s2-lamp-ambient" data-layout-ignore></div>
+
+    <!-- Left Visual Stage -->
+    <div id="s2-visual-stage">
+      <!-- Do-Not-Disturb / Focus Toggle Switch -->
+      <div id="s2-toggle-card" class="s2-ar">
+        <span id="s2-toggle-label">إيقافُ الضجيج</span>
+        <svg id="s2-toggle-svg" viewBox="0 0 148 64">
+          <rect id="s2-track-crimson" x="4" y="6" width="140" height="52" rx="26" fill="#1C2632" stroke="#D9534F" stroke-width="2.5" />
+          <rect id="s2-track-amber" x="4" y="6" width="140" height="52" rx="26" fill="#1C2632" stroke="#E59A28" stroke-width="3" opacity="0" />
+          <!-- Crimson Noise Icon (left) & Amber Crescent Focus Icon (right) -->
+          <circle id="s2-icon-noise" cx="108" cy="32" r="8" fill="none" stroke="#D9534F" stroke-width="2.2" />
+          <path id="s2-icon-focus" d="M 44 23 A 10 10 0 1 0 54 39 A 8 8 0 1 1 44 23 Z" fill="#F7C35F" opacity="0" />
+          <!-- Sliding Knob -->
+          <g id="s2-knob">
+            <circle cx="36" cy="32" r="20" fill="#F6F1E7" />
+            <circle id="s2-knob-core" cx="36" cy="32" r="8" fill="#D9534F" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Architectural Desk Lamp & Warm Cone Over Open Book -->
+      <svg id="s2-lamp-svg" viewBox="0 0 760 720">
+        <defs>
+          <linearGradient id="s2-cone-grad" x1="0.5" y1="0" x2="0.5" y2="1">
+            <stop offset="0%" stop-color="#F7C35F" stop-opacity="0.34" />
+            <stop offset="55%" stop-color="#E59A28" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#0B0F14" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+
+        <!-- Warm Cone of Light (ignites at t=0.85s on click.ogg) -->
+        <g id="s2-light-cone" opacity="0">
+          <polygon points="345,162 435,162 665,610 115,610" fill="url(#s2-cone-grad)" />
+          <ellipse cx="390" cy="596" rx="255" ry="34" fill="#E59A28" opacity="0.16" />
+          <g id="s2-motes"></g>
+        </g>
+
+        <!-- Desk Surface -->
+        <line x1="40" y1="612" x2="720" y2="612" stroke="#1C2632" stroke-width="3" stroke-linecap="round" />
+
+        <!-- Architectural Articulated Desk Lamp -->
+        <g id="s2-lamp-frame">
+          <!-- Lamp Base (left side of desk) -->
+          <rect x="92" y="594" width="118" height="18" rx="8" fill="#1C2632" stroke="#6E6A63" stroke-width="2" />
+          <!-- Lower & Upper Articulated Arms -->
+          <line x1="150" y1="594" x2="122" y2="310" stroke="#B8AFA0" stroke-width="7" stroke-linecap="round" />
+          <circle cx="122" cy="310" r="11" fill="#131A22" stroke="#E59A28" stroke-width="3" />
+          <line x1="122" y1="310" x2="345" y2="126" stroke="#B8AFA0" stroke-width="6" stroke-linecap="round" />
+          <circle cx="345" cy="126" r="9" fill="#131A22" stroke="#E59A28" stroke-width="2.5" />
+          <!-- Lamp Head / Hood -->
+          <path d="M 322 126 L 458 126 L 442 164 L 338 164 Z" fill="#131A22" stroke="#E59A28" stroke-width="3" stroke-linejoin="round" />
+          <!-- Glowing Filament Bulb -->
+          <ellipse id="s2-bulb-glow" cx="390" cy="164" rx="34" ry="8" fill="#F7C35F" opacity="0.15" />
+        </g>
+
+        <!-- Open Study Book Illuminated on Desk -->
+        <g id="s2-open-book">
+          <!-- Dim state lines + Bright illuminated overlay -->
+          <path id="s2-book-left" d="M 205 516 Q 298 498 390 520 L 390 604 Q 298 584 205 600 Z" fill="#131A22" stroke="#6E6A63" stroke-width="2.8" stroke-linejoin="round" />
+          <path id="s2-book-right" d="M 390 520 Q 482 498 575 516 L 575 600 Q 482 584 390 604 Z" fill="#131A22" stroke="#6E6A63" stroke-width="2.8" stroke-linejoin="round" />
+          <!-- Illuminated crisp golden/cream pages group -->
+          <g id="s2-book-lit" opacity="0">
+            <path d="M 205 516 Q 298 498 390 520 L 390 604 Q 298 584 205 600 Z" fill="#131A22" stroke="#F6F1E7" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 390 520 Q 482 498 575 516 L 575 600 Q 482 584 390 604 Z" fill="#131A22" stroke="#F6F1E7" stroke-width="3" stroke-linejoin="round" />
+            <line x1="390" y1="520" x2="390" y2="604" stroke="#E59A28" stroke-width="3" />
+            <line x1="236" y1="542" x2="358" y2="546" stroke="#E59A28" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="236" y1="564" x2="358" y2="568" stroke="#B8AFA0" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="422" y1="546" x2="544" y2="542" stroke="#E59A28" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="422" y1="568" x2="544" y2="564" stroke="#B8AFA0" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right Typography Stage -->
+    <div id="s2-copy-stage" class="s2-ar">
+      <div id="s2-chapter-pill">المشهد الثاني • لحظةُ الحسم</div>
+
+      <div id="s2-myth-row">
+        <div id="s2-myth-box">
+          <span id="s2-myth-text">انتظارُ المزاجِ المثالي</span>
+          <span id="s2-strike-bar" data-layout-allow-occlusion></span>
+        </div>
+      </div>
+
+      <h1 id="s2-hero-title">
+        <span id="s2-w1" class="s2-word s2-word-amber">قَرارٌ</span>
+        <span id="s2-w2" class="s2-word">يَقطعُ</span>
+        <span id="s2-w3" class="s2-word">الضَّجيج</span>
+      </h1>
+
+      <p id="s2-subcopy">الإنجازُ يبدأُ في اللحظةِ التي تُطفئُ فيها المُشتِّتات وتَختارُ مُستقبلك</p>
+    </div>
+
+    <!-- Branded Lower-Third #1 -->
+    <div id="s2-lt-wrap" class="s2-ar" data-layout-allow-caption-zone>
+      <div id="s2-lt-bar"></div>
+      <div id="s2-lt-panel">
+        <div id="s2-lt-title-mask">
+          <h2 id="s2-lt-title">القاعدةُ الأولى للتركيز</h2>
+        </div>
+        <p id="s2-lt-role">البدءُ يَسبقُ الرغبة • اقطعْ مُشتِّتاتِك الآن</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(202);
+      const motesGroup = document.getElementById("s2-motes");
+      const motes = [];
+      for (let i = 0; i < 12; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const cx = Math.round(230 + rand() * 320);
+        const cy = Math.round(220 + rand() * 330);
+        const r = (1.5 + rand() * 2.2).toFixed(2);
+        c.setAttribute("cx", String(cx));
+        c.setAttribute("cy", String(cy));
+        c.setAttribute("r", r);
+        c.setAttribute("fill", "#F7C35F");
+        c.setAttribute("opacity", "0.35");
+        motesGroup.appendChild(c);
+        motes.push({ el: c, dy: -24 - rand() * 26 });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // 0.00s - 0.55s: Causal entrance of toggle switch, desk lamp, and myth phrase
+      tl.fromTo(
+        "#s2-toggle-card",
+        { opacity: 0, y: -18, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" },
+        0.05
+      );
+      tl.fromTo(
+        "#s2-lamp-frame",
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.50, ease: "power4.out" },
+        0.08
+      );
+      tl.fromTo(
+        "#s2-open-book",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" },
+        0.12
+      );
+      tl.fromTo(
+        "#s2-chapter-pill",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.40, ease: "power4.out" },
+        0.12
+      );
+      tl.fromTo(
+        "#s2-myth-text",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" },
+        0.25
+      );
+
+      // Strike bar starts hidden at scaleX: 0 until decision moment
+      tl.fromTo(
+        "#s2-strike-bar",
+        { scaleX: 0, transformOrigin: "right center" },
+        { scaleX: 1, duration: 0.42, ease: "expo.out" },
+        0.95
+      );
+
+      // 0.85s: EXACT SYNC WITH click.ogg — Toggle switches off crimson noise and ignites warm amber lamp!
+      tl.fromTo(
+        "#s2-knob",
+        { x: 0 },
+        { x: 76, duration: 0.32, ease: "expo.out" },
+        0.85
+      );
+      tl.fromTo(
+        "#s2-knob-core",
+        { fill: "#D9534F" },
+        { fill: "#E59A28", duration: 0.25, ease: "power2.out" },
+        0.85
+      );
+      tl.fromTo(
+        "#s2-track-amber",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.28, ease: "power2.out" },
+        0.85
+      );
+      tl.fromTo(
+        "#s2-icon-noise",
+        { opacity: 1 },
+        { opacity: 0, duration: 0.20, ease: "power2.in" },
+        0.85
+      );
+      tl.fromTo(
+        "#s2-icon-focus",
+        { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" },
+        { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.4)" },
+        0.90
+      );
+
+      // Desk Lamp Cone & Open Book Illumination (0.88s)
+      tl.fromTo(
+        "#s2-bulb-glow",
+        { opacity: 0.15 },
+        { opacity: 1, duration: 0.25, ease: "power4.out" },
+        0.87
+      );
+      tl.fromTo(
+        "#s2-light-cone",
+        { opacity: 0, scaleY: 0.86, svgOrigin: "390 162" },
+        { opacity: 1, scaleY: 1, duration: 0.55, ease: "power4.out" },
+        0.88
+      );
+      tl.fromTo(
+        "#s2-lamp-ambient",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.65, ease: "power2.out" },
+        0.88
+      );
+      tl.fromTo(
+        "#s2-book-lit",
+        { opacity: 0 },
+        { opacity: 1, duration: 0.50, ease: "power3.out" },
+        0.96
+      );
+
+      // Hero Kinetic Headline RTL word-by-word (1.40s, stagger 0.08s) -> rock-solid hold
+      tl.fromTo(
+        "#s2-w1",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.40
+      );
+      tl.fromTo(
+        "#s2-w2",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.48
+      );
+      tl.fromTo(
+        "#s2-w3",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.56
+      );
+      tl.fromTo(
+        "#s2-subcopy",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        1.92
+      );
+
+      // Lower-Third #1 Staggered Entrance (MOTION.md Section 5: 0.00s bar+panel -> +0.13s line 1 -> +0.26s line 2)
+      tl.fromTo(
+        "#s2-lt-bar",
+        { scaleY: 0, opacity: 0, transformOrigin: "center bottom" },
+        { scaleY: 1, opacity: 1, duration: 0.36, ease: "power4.out" },
+        2.30
+      );
+      tl.fromTo(
+        "#s2-lt-panel",
+        { opacity: 0, x: 26 },
+        { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" },
+        2.30
+      );
+      tl.fromTo(
+        "#s2-lt-title",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.40, ease: "power4.out" },
+        2.43
+      );
+      tl.fromTo(
+        "#s2-lt-role",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        2.56
+      );
+
+      // Ambient warm dust motes rising gently in the lamp beam
+      motes.forEach(function (m) {
+        tl.fromTo(
+          m.el,
+          { y: 0 },
+          { y: m.dy, duration: 8.2, ease: "none" },
+          0.9
+        );
+      });
+
+      // Lower-Third #1 Clean Fast Exit after >5.8s dwell (8.85s -> 9.13s, scene duration = 9.6s)
+      tl.fromTo(
+        "#s2-lt-wrap",
+        { opacity: 1, x: 0 },
+        { opacity: 0, x: 24, duration: 0.28, ease: "power3.in", immediateRender: false },
+        8.85
+      );
+
+      // Scene 2 Exit before cut at 9.6s
+      tl.fromTo(
+        ["#s2-copy-stage", "#s2-visual-stage"],
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -12, duration: 0.26, ease: "power3.in", immediateRender: false },
+        9.28
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene2"] = tl;
+    })();
+  </script>
+</template>

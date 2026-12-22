@@ -1,0 +1,624 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-Black.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('assets/fonts/jetbrains-mono-400-latin.woff2') format('woff2');
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      color: #F6F1E7;
+      overflow: hidden;
+      direction: rtl;
+      text-align: right;
+      --bg-void: #0B0F14;
+      --bg-surface: #131A22;
+      --bg-elevated: #1C2632;
+      --ink-primary: #F6F1E7;
+      --ink-secondary: #B8AFA0;
+      --ink-muted: #6E6A63;
+      --accent-amber: #E59A28;
+      --accent-crimson: #D9534F;
+    }
+
+    .s1-ar {
+      letter-spacing: 0 !important;
+      font-kerning: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    #s1-bg-layer {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 29% 54%, rgba(217, 83, 79, 0.11) 0%, rgba(11, 15, 20, 0) 46%),
+        radial-gradient(circle at 68% 42%, rgba(229, 154, 40, 0.06) 0%, rgba(11, 15, 20, 0) 58%),
+        #0B0F14;
+      z-index: 0;
+    }
+
+    #s1-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Right Typography Stage (Title-Safe x: 160..1760) */
+    #s1-copy-stage {
+      position: absolute;
+      right: 160px;
+      top: 235px;
+      width: 790px;
+      z-index: 5;
+    }
+
+    #s1-chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #131A22;
+      border: 1px solid #1C2632;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1.4;
+      color: #B8AFA0;
+    }
+
+    #s1-pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #D9534F;
+      display: inline-block;
+    }
+
+    #s1-hero-title {
+      margin: 28px 0 0 0;
+      padding-top: 0.20em;
+      padding-bottom: 0.22em;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-weight: 800;
+      font-size: 70px;
+      line-height: 1.34;
+      color: #F6F1E7;
+    }
+
+    .s1-word {
+      display: inline-block;
+      margin-left: 16px;
+    }
+
+    .s1-word-crimson {
+      color: #D9534F;
+    }
+
+    #s1-subcopy {
+      margin: 18px 0 0 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.55;
+      color: #B8AFA0;
+      max-width: 730px;
+    }
+
+    #s1-status-row {
+      margin-top: 42px;
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .s1-status-card {
+      background-color: #131A22;
+      border: 1px solid #1C2632;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #B8AFA0;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .s1-status-card-alert {
+      border-color: rgba(217, 83, 79, 0.45);
+      color: #F6F1E7;
+    }
+
+    /* Left Visual Stage (Desk + Notebook + Smartphone + Timer + Notifications) */
+    #s1-visual-stage {
+      position: absolute;
+      left: 110px;
+      top: 96px;
+      width: 820px;
+      height: 888px;
+      z-index: 4;
+    }
+
+    #s1-desk-svg {
+      position: absolute;
+      inset: 0;
+      width: 820px;
+      height: 888px;
+    }
+
+    #s1-timer-card {
+      position: absolute;
+      left: 385px;
+      top: 44px;
+      width: 340px;
+      background-color: #131A22;
+      border: 1.5px solid rgba(217, 83, 79, 0.55);
+      border-radius: 16px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
+    }
+
+    #s1-timer-label {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #B8AFA0;
+    }
+
+    #s1-timer-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.1;
+      color: #F6F1E7;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s1-notif {
+      position: absolute;
+      background-color: rgba(19, 26, 34, 0.96);
+      border: 1.5px solid rgba(217, 83, 79, 0.50);
+      border-right: 5px solid #D9534F;
+      border-radius: 12px;
+      padding: 12px 20px;
+      width: 286px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #s1-notif-1 {
+      left: 412px;
+      top: 302px;
+    }
+
+    #s1-notif-2 {
+      left: 392px;
+      top: 396px;
+    }
+
+    #s1-notif-3 {
+      left: 412px;
+      top: 490px;
+    }
+
+    .s1-notif-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.35;
+      color: #F6F1E7;
+    }
+
+    .s1-notif-badge {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #F6F1E7;
+      background-color: #B83B37;
+      padding: 3px 11px;
+      border-radius: 999px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1" data-width="1920" data-height="1080" data-fps="30" dir="rtl" lang="ar">
+    <div id="s1-bg-layer" data-layout-ignore></div>
+
+    <svg id="s1-grid-svg" viewBox="0 0 1920 1080" data-layout-ignore>
+      <defs>
+        <pattern id="s1-dot-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <circle cx="24" cy="24" r="1.3" fill="#6E6A63" opacity="0.24" />
+        </pattern>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#s1-dot-grid)" />
+      <g id="s1-dust-group"></g>
+    </svg>
+
+    <!-- Left Visual Stage -->
+    <div id="s1-visual-stage">
+      <svg id="s1-desk-svg" viewBox="0 0 820 888">
+        <!-- Night Desk Surface -->
+        <line x1="24" y1="720" x2="796" y2="720" stroke="#1C2632" stroke-width="3" stroke-linecap="round" />
+        <rect x="44" y="722" width="732" height="18" rx="4" fill="#131A22" opacity="0.65" />
+
+        <!-- Waiting Open Study Notebook (Left half of desk) -->
+        <g id="s1-notebook-group">
+          <!-- Shadow -->
+          <rect x="46" y="420" width="330" height="252" rx="14" fill="#070A0D" opacity="0.7" />
+          <!-- Left Page -->
+          <path d="M 54 416 Q 134 406 210 422 L 210 658 Q 134 642 54 652 Z" fill="#131A22" stroke="#6E6A63" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Right Page -->
+          <path d="M 210 422 Q 286 406 366 416 L 366 652 Q 286 642 210 658 Z" fill="#131A22" stroke="#6E6A63" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Center Spine -->
+          <line x1="210" y1="422" x2="210" y2="658" stroke="#1C2632" stroke-width="3" />
+          <!-- Faint Study Lines Waiting Untouched -->
+          <line x1="78" y1="464" x2="186" y2="468" stroke="#1C2632" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="78" y1="496" x2="186" y2="500" stroke="#1C2632" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="78" y1="528" x2="162" y2="531" stroke="#1C2632" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="234" y1="468" x2="342" y2="464" stroke="#6E6A63" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+          <line x1="234" y1="500" x2="342" y2="496" stroke="#1C2632" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="234" y1="532" x2="318" y2="529" stroke="#1C2632" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Resting Pen -->
+          <g id="s1-pen">
+            <rect x="92" y="682" width="210" height="10" rx="5" fill="#1C2632" stroke="#6E6A63" stroke-width="1.5" />
+            <polygon points="302,682 320,687 302,692" fill="#E59A28" opacity="0.65" />
+          </g>
+        </g>
+
+        <!-- Glowing Smartphone & Time-Drain Ring (Right half of visual stage) -->
+        <g id="s1-phone-assembly">
+          <!-- Pulse Waves (finite tweens, 1 tween per element, no infinite loops) -->
+          <circle id="s1-wave-1" cx="555" cy="436" r="142" fill="none" stroke="#D9534F" stroke-width="2" opacity="0" />
+          <circle id="s1-wave-2" cx="555" cy="436" r="142" fill="none" stroke="#D9534F" stroke-width="2" opacity="0" />
+          <circle id="s1-wave-3" cx="555" cy="436" r="142" fill="none" stroke="#D9534F" stroke-width="2" opacity="0" />
+
+          <!-- Outer Drain Track & Active Crimson Drain Arc -->
+          <circle cx="555" cy="436" r="215" fill="none" stroke="#1C2632" stroke-width="4" />
+          <path
+            id="s1-drain-arc"
+            d="M 555 221 A 215 215 0 1 1 554.9 221"
+            fill="none"
+            stroke="#D9534F"
+            stroke-width="6"
+            stroke-linecap="round"
+            pathLength="1"
+            stroke-dasharray="1"
+            stroke-dashoffset="0.82"
+          />
+
+          <!-- Smartphone Chassis -->
+          <rect x="455" y="244" width="200" height="384" rx="30" fill="#131A22" stroke="#D9534F" stroke-width="3" />
+          <rect x="469" y="264" width="172" height="344" rx="20" fill="#0B0F14" stroke="#1C2632" stroke-width="1.5" />
+          <!-- Speaker Notch -->
+          <rect x="525" y="253" width="60" height="5" rx="2.5" fill="#6E6A63" />
+          <!-- Crimson Screen Glow -->
+          <circle cx="555" cy="436" r="84" fill="#D9534F" opacity="0.12" />
+        </g>
+      </svg>
+
+      <!-- Drained Time Counter Card -->
+      <div id="s1-timer-card" class="s1-ar">
+        <span id="s1-timer-label">وقتٌ مُستنزَف</span>
+        <span id="s1-timer-digits">00:14:08</span>
+      </div>
+
+      <!-- 3 Floating Distraction Notification Cards -->
+      <div id="s1-notif-1" class="s1-notif s1-ar">
+        <span class="s1-notif-title">إشعارٌ جديد</span>
+        <span class="s1-notif-badge">الآن</span>
+      </div>
+
+      <div id="s1-notif-2" class="s1-notif s1-ar">
+        <span class="s1-notif-title">مقطعٌ قصيرٌ آخر...</span>
+        <span class="s1-notif-badge">+٣</span>
+      </div>
+
+      <div id="s1-notif-3" class="s1-notif s1-ar">
+        <span class="s1-notif-title">خمسُ دقائقَ فقط!</span>
+        <span class="s1-notif-badge">+٩</span>
+      </div>
+    </div>
+
+    <!-- Right Typography Stage -->
+    <div id="s1-copy-stage" class="s1-ar">
+      <div id="s1-chapter-pill">
+        <span id="s1-pill-dot"></span>
+        <span>المشهد الأول • فخُّ التشتُّت</span>
+      </div>
+
+      <h1 id="s1-hero-title">
+        <span id="s1-w1" class="s1-word">دقيقةٌ</span>
+        <span id="s1-w2" class="s1-word s1-word-crimson">تَسرقُ</span>
+        <span id="s1-w3" class="s1-word">دقيقة</span>
+      </h1>
+
+      <p id="s1-subcopy">التسويفُ يبدأُ بنظرةٍ عابرة، ثمَّ يَبتلعُ ساعاتِ الليلِ الصافية</p>
+
+      <div id="s1-status-row">
+        <div id="s1-stat-book" class="s1-status-card">دفترُ المذاكرة: في الانتظار</div>
+        <div id="s1-stat-phone" class="s1-status-card s1-status-card-alert">استنزافُ الانتباه: مُستمر</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(101);
+      const dustGroup = document.getElementById("s1-dust-group");
+      const dustNodes = [];
+      for (let i = 0; i < 14; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const cx = Math.round(140 + rand() * 1640);
+        const cy = Math.round(120 + rand() * 840);
+        const r = (1.2 + rand() * 2.0).toFixed(2);
+        c.setAttribute("cx", String(cx));
+        c.setAttribute("cy", String(cy));
+        c.setAttribute("r", r);
+        c.setAttribute("fill", i % 3 === 0 ? "#D9534F" : "#B8AFA0");
+        c.setAttribute("opacity", "0.16");
+        dustGroup.appendChild(c);
+        dustNodes.push({ el: c, dy: -18 - rand() * 22 });
+      }
+
+      const timerEl = document.getElementById("s1-timer-digits");
+      function formatElapsed(totalSeconds) {
+        const s = Math.floor(totalSeconds);
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        return (
+          String(hrs).padStart(2, "0") +
+          ":" +
+          String(mins).padStart(2, "0") +
+          ":" +
+          String(secs).padStart(2, "0")
+        );
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 presence: desk, notebook, phone, and chapter pill are visible from t=0
+      tl.fromTo(
+        "#s1-notebook-group",
+        { opacity: 0.42, y: 12 },
+        { opacity: 0.62, y: 0, duration: 0.55, ease: "power4.out" },
+        0.0
+      );
+      tl.fromTo(
+        "#s1-phone-assembly",
+        { opacity: 0.85, scale: 0.96, svgOrigin: "555 436" },
+        { opacity: 1, scale: 1, duration: 0.50, ease: "power4.out" },
+        0.0
+      );
+      tl.fromTo(
+        "#s1-chapter-pill",
+        { opacity: 0.85, y: 8 },
+        { opacity: 1, y: 0, duration: 0.40, ease: "power4.out" },
+        0.0
+      );
+      tl.fromTo(
+        "#s1-timer-card",
+        { opacity: 0, y: -14, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power4.out" },
+        0.18
+      );
+
+      // Notification pop-ins synced to pop.ogg at localT = 0.35s
+      tl.fromTo(
+        "#s1-notif-1",
+        { opacity: 0, scale: 0.84, x: 18 },
+        { opacity: 1, scale: 1, x: 0, duration: 0.40, ease: "back.out(1.4)" },
+        0.35
+      );
+      tl.fromTo(
+        "#s1-notif-2",
+        { opacity: 0, scale: 0.84, x: -18 },
+        { opacity: 1, scale: 1, x: 0, duration: 0.40, ease: "back.out(1.4)" },
+        0.62
+      );
+      tl.fromTo(
+        "#s1-notif-3",
+        { opacity: 0, scale: 0.84, x: 18 },
+        { opacity: 1, scale: 1, x: 0, duration: 0.40, ease: "back.out(1.4)" },
+        0.89
+      );
+
+      // Finite crimson distraction pulse waves (no repeat: -1)
+      tl.fromTo(
+        "#s1-wave-1",
+        { scale: 0.92, opacity: 0.55, svgOrigin: "555 436" },
+        { scale: 1.52, opacity: 0, duration: 1.5, ease: "power2.out" },
+        0.35
+      );
+      tl.fromTo(
+        "#s1-wave-2",
+        { scale: 0.92, opacity: 0.50, svgOrigin: "555 436" },
+        { scale: 1.55, opacity: 0, duration: 1.6, ease: "power2.out" },
+        2.20
+      );
+      tl.fromTo(
+        "#s1-wave-3",
+        { scale: 0.92, opacity: 0.45, svgOrigin: "555 436" },
+        { scale: 1.55, opacity: 0, duration: 1.6, ease: "power2.out" },
+        4.20
+      );
+
+      // Time-drain arc & timer acceleration synced to tick.ogg at localT = 1.15s
+      const counterState = { sec: 848 }; // 00:14:08 -> 00:47:19 (2839s)
+      tl.fromTo(
+        "#s1-drain-arc",
+        { strokeDashoffset: 0.84 },
+        { strokeDashoffset: 0.12, duration: 6.15, ease: "power2.inOut" },
+        1.15
+      );
+      tl.fromTo(
+        counterState,
+        { sec: 848 },
+        {
+          sec: 2839,
+          duration: 6.15,
+          ease: "power2.inOut",
+          onUpdate: function () {
+            timerEl.textContent = formatElapsed(counterState.sec);
+          },
+        },
+        1.15
+      );
+
+      // Kinetic Arabic Hero Headline: word-by-word RTL (0.08s stagger), holds completely still after landing
+      tl.fromTo(
+        "#s1-w1",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.30
+      );
+      tl.fromTo(
+        "#s1-w2",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.38
+      );
+      tl.fromTo(
+        "#s1-w3",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "power4.out" },
+        1.46
+      );
+
+      tl.fromTo(
+        "#s1-subcopy",
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        1.82
+      );
+      tl.fromTo(
+        "#s1-stat-book",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.40, ease: "power4.out" },
+        2.10
+      );
+      tl.fromTo(
+        "#s1-stat-phone",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.40, ease: "power4.out" },
+        2.22
+      );
+
+      // Ambient deterministic dust drift across the 8.2s scene
+      dustNodes.forEach(function (d, idx) {
+        tl.fromTo(
+          d.el,
+          { y: 0, opacity: 0.12 + (idx % 3) * 0.04 },
+          { y: d.dy, opacity: 0.22, duration: 7.8, ease: "none" },
+          0.0
+        );
+      });
+
+      // Causal exit toward Scene 2 toggle switch (7.84s -> 8.14s, scene duration = 8.2s)
+      tl.fromTo(
+        ["#s1-notif-1", "#s1-notif-2", "#s1-notif-3"],
+        { opacity: 1, scale: 1 },
+        { opacity: 0, scale: 0.88, duration: 0.26, stagger: 0.03, ease: "power3.in", immediateRender: false },
+        7.84
+      );
+      tl.fromTo(
+        "#s1-copy-stage",
+        { opacity: 1, y: 0 },
+        { opacity: 0, y: -14, duration: 0.26, ease: "power3.in", immediateRender: false },
+        7.88
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene1"] = tl;
+    })();
+  </script>
+</template>

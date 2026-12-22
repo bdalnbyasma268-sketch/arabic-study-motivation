@@ -1,0 +1,532 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-ExtraBold.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Noto Kufi Arabic';
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url('assets/fonts/NotoKufiArabic-Black.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'Cairo';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/cairo-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2') format('woff2');
+      unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url('assets/fonts/ibm-plex-sans-arabic-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      color: #F6F1E7;
+      overflow: hidden;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .s5-ar {
+      letter-spacing: 0 !important;
+      font-kerning: normal;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(229, 154, 40, 0.14) 0%, rgba(11, 15, 20, 0) 60%),
+        #0B0F14;
+      z-index: 0;
+    }
+
+    /* Upper-Center Poetic Metamorphosis Stage (y: 62..478) */
+    #s5-art-svg {
+      position: absolute;
+      left: 160px;
+      top: 56px;
+      width: 1600px;
+      height: 425px;
+      z-index: 2;
+    }
+
+    /* Center Typography Stage (y: 486..730 -> 140px clear above Lower-Third #2 at y>=868) */
+    #s5-copy-stage {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 488px;
+      text-align: center;
+      z-index: 5;
+    }
+
+    #s5-lead-line {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.4;
+      color: #B8AFA0;
+    }
+
+    #s5-hero-title {
+      margin: 10px 0 0 0;
+      padding-top: 0.18em;
+      padding-bottom: 0.20em;
+      font-family: 'Noto Kufi Arabic', sans-serif;
+      font-weight: 900;
+      font-size: 76px;
+      line-height: 1.34;
+      color: #F6F1E7;
+    }
+
+    .s5-word {
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    .s5-word-emerald {
+      color: #34A874;
+    }
+
+    #s5-subcopy {
+      margin: 12px auto 0 auto;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.5;
+      color: #B8AFA0;
+      max-width: 900px;
+    }
+
+    /* Official Branded Lower-Third #2 (right: 96px; bottom: 108px) */
+    #s5-lt-wrap {
+      position: absolute;
+      right: 96px;
+      bottom: 108px;
+      z-index: 8;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    #s5-lt-bar {
+      width: 5px;
+      background-color: #E59A28;
+      flex-shrink: 0;
+    }
+
+    #s5-lt-panel {
+      background-color: rgba(19, 26, 34, 0.92);
+      border: 1px solid rgba(229, 154, 40, 0.24);
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      padding: 16px 28px 18px 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      min-width: 510px;
+    }
+
+    #s5-lt-title-mask {
+      overflow: hidden;
+      padding-top: 0.20em;
+      padding-bottom: 0.26em;
+    }
+
+    #s5-lt-title {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.35;
+      color: #F6F1E7;
+    }
+
+    #s5-lt-role {
+      margin: 4px 0 0 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 1.50;
+      color: #E59A28;
+    }
+
+    /* 3-Frame Dip-Cut Veil preparing Scene 6 Impact */
+    #s5-dip-veil {
+      position: absolute;
+      inset: 0;
+      background-color: #0B0F14;
+      opacity: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5" data-width="1920" data-height="1080" data-fps="30" dir="rtl" lang="ar">
+    <div id="s5-bg" data-layout-ignore></div>
+
+    <!-- Poetic Metamorphosis SVG: Night Study Pages & Crescent -> Golden Arc -> Summit Crest & Victory Wreath -->
+    <svg id="s5-art-svg" viewBox="0 0 1600 425">
+      <defs>
+        <linearGradient id="s5-ribbon-grad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stop-color="#B8AFA0" stop-opacity="0.35" />
+          <stop offset="50%" stop-color="#E59A28" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#34A874" stop-opacity="1" />
+        </linearGradient>
+        <radialGradient id="s5-dawn-halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F7C35F" stop-opacity="0.30" />
+          <stop offset="55%" stop-color="#34A874" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#0B0F14" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Deterministic Ascending Golden-Emerald Particles -->
+      <g id="s5-sparks"></g>
+
+      <!-- Left: Quiet Night Study Motif (Crescent Moon + Stacked Study Pages) -->
+      <g id="s5-night-study">
+        <!-- Serene Crescent Moon -->
+        <path d="M 218 110 A 40 40 0 1 0 256 172 A 32 32 0 1 1 218 110 Z" fill="none" stroke="#B8AFA0" stroke-width="2.5" />
+        <!-- Stacked Study Pages -->
+        <rect x="195" y="276" width="146" height="20" rx="5" fill="#131A22" stroke="#6E6A63" stroke-width="2" />
+        <rect x="206" y="252" width="146" height="20" rx="5" fill="#131A22" stroke="#B8AFA0" stroke-width="2" />
+        <rect x="198" y="228" width="146" height="20" rx="5" fill="#131A22" stroke="#E59A28" stroke-width="2" />
+        <!-- Floating Ascending Page Sheets along the arc -->
+        <rect id="s5-leaf-1" x="392" y="182" width="54" height="36" rx="4" fill="#131A22" stroke="#E59A28" stroke-width="2" />
+        <rect id="s5-leaf-2" x="540" y="138" width="48" height="32" rx="4" fill="#131A22" stroke="#F7C35F" stroke-width="2" />
+      </g>
+
+      <!-- Sweeping Golden Transformation Arc -->
+      <path
+        id="s5-transform-arc"
+        d="M 346 236 C 460 132, 620 120, 745 196"
+        fill="none"
+        stroke="url(#s5-ribbon-grad)"
+        stroke-width="4.5"
+        stroke-linecap="round"
+        pathLength="1"
+        stroke-dasharray="1 1.2"
+        stroke-dashoffset="1.1"
+      />
+
+      <!-- Center: Dawn Rays + Summit Crest + Emerald Victory Laurel -->
+      <g id="s5-crest-assembly">
+        <circle id="s5-dawn-circle" cx="800" cy="216" r="185" fill="url(#s5-dawn-halo)" />
+
+        <!-- Geometric Dawn Rays -->
+        <g id="s5-dawn-rays"></g>
+
+        <!-- Outer Architectural Medallion Ring -->
+        <circle cx="800" cy="216" r="126" fill="#131A22" stroke="#E59A28" stroke-width="3" />
+        <circle cx="800" cy="216" r="110" fill="none" stroke="#1C2632" stroke-width="1.5" />
+
+        <!-- Victory Laurel Branches (Left & Right Emerald Arcs + Leaves) -->
+        <path
+          d="M 760 296 C 708 272, 698 202, 734 150"
+          fill="none"
+          stroke="#34A874"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 840 296 C 892 272, 902 202, 866 150"
+          fill="none"
+          stroke="#34A874"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+        <!-- Left Laurel Leaves -->
+        <ellipse cx="722" cy="256" rx="13" ry="6" transform="rotate(-32 722 256)" fill="#34A874" />
+        <ellipse cx="711" cy="222" rx="13" ry="6" transform="rotate(-12 711 222)" fill="#34A874" />
+        <ellipse cx="716" cy="186" rx="13" ry="6" transform="rotate(14 716 186)" fill="#34A874" />
+        <ellipse cx="732" cy="156" rx="12" ry="5.5" transform="rotate(35 732 156)" fill="#F7C35F" />
+        <!-- Right Laurel Leaves -->
+        <ellipse cx="878" cy="256" rx="13" ry="6" transform="rotate(32 878 256)" fill="#34A874" />
+        <ellipse cx="889" cy="222" rx="13" ry="6" transform="rotate(12 889 222)" fill="#34A874" />
+        <ellipse cx="884" cy="186" rx="13" ry="6" transform="rotate(-14 884 186)" fill="#34A874" />
+        <ellipse cx="868" cy="156" rx="12" ry="5.5" transform="rotate(-35 868 156)" fill="#F7C35F" />
+
+        <!-- Summit Peak & Crown Star inside Medallion -->
+        <path
+          d="M 744 264 L 800 166 L 856 264 Z"
+          fill="none"
+          stroke="#F7C35F"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M 772 264 L 800 212 L 828 264"
+          fill="none"
+          stroke="#E59A28"
+          stroke-width="2.5"
+          stroke-linejoin="round"
+        />
+        <!-- 4-Point Victory Star at Apex -->
+        <path
+          id="s5-apex-star"
+          d="M 800 124 L 806 140 L 822 146 L 806 152 L 800 168 L 794 152 L 778 146 L 794 140 Z"
+          fill="#F7C35F"
+        />
+      </g>
+    </svg>
+
+    <!-- Center Typography -->
+    <div id="s5-copy-stage" class="s5-ar">
+      <p id="s5-lead-line">تَعَبُ اللَّيالي الطَّويلةِ يَمضي...</p>
+
+      <h1 id="s5-hero-title">
+        <span id="s5-w1" class="s5-word">ويَبقى</span>
+        <span id="s5-w2" class="s5-word s5-word-emerald">فَخرُ</span>
+        <span id="s5-w3" class="s5-word">الانتصار</span>
+      </h1>
+
+      <p id="s5-subcopy">كلُّ صفحةٍ صبرتَ عليها في العتمةِ تُشرقُ اليومَ ثقةً وتفوُّقاً لا يزول</p>
+    </div>
+
+    <!-- Branded Lower-Third #2 -->
+    <div id="s5-lt-wrap" class="s5-ar" data-layout-allow-caption-zone>
+      <div id="s5-lt-bar"></div>
+      <div id="s5-lt-panel">
+        <div id="s5-lt-title-mask">
+          <h2 id="s5-lt-title">حصادُ الليالي الصامتة</h2>
+        </div>
+        <p id="s5-lt-role">من السَّهَرِ والجهد <span style="font-weight: 700; display: inline-block; margin: 0 4px;">←</span> إلى القمّةِ والتميُّز</p>
+      </div>
+    </div>
+
+    <!-- 3-Frame Dip-Cut Veil -->
+    <div id="s5-dip-veil" data-layout-ignore></div>
+  </div>
+
+  <script>
+    (function () {
+      function mulberry32(seed) {
+        return function () {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Deterministic Symmetric Dawn Rays around (800, 216): 13 rays from -180 deg to 0 deg
+      const raysGroup = document.getElementById("s5-dawn-rays");
+      for (let i = 0; i <= 12; i++) {
+        const deg = -180 + i * 15;
+        const rad = (deg * Math.PI) / 180;
+        const r1 = 142;
+        const r2 = i % 2 === 0 ? 186 : 168;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", (800 + r1 * Math.cos(rad)).toFixed(1));
+        line.setAttribute("y1", (216 + r1 * Math.sin(rad)).toFixed(1));
+        line.setAttribute("x2", (800 + r2 * Math.cos(rad)).toFixed(1));
+        line.setAttribute("y2", (216 + r2 * Math.sin(rad)).toFixed(1));
+        line.setAttribute("stroke", i % 2 === 0 ? "#F7C35F" : "#34A874");
+        line.setAttribute("stroke-width", "2.5");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("opacity", "0.55");
+        raysGroup.appendChild(line);
+      }
+
+      // Deterministic Ascending Sparks (mulberry32)
+      const rand = mulberry32(505);
+      const sparksGroup = document.getElementById("s5-sparks");
+      const sparks = [];
+      for (let i = 0; i < 18; i++) {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const cx = Math.round(280 + rand() * 1040);
+        const cy = Math.round(90 + rand() * 290);
+        const r = (1.6 + rand() * 2.4).toFixed(2);
+        c.setAttribute("cx", String(cx));
+        c.setAttribute("cy", String(cy));
+        c.setAttribute("r", r);
+        c.setAttribute("fill", i % 3 === 0 ? "#34A874" : "#F7C35F");
+        c.setAttribute("opacity", "0.38");
+        sparksGroup.appendChild(c);
+        sparks.push({ el: c, dy: -32 - rand() * 34 });
+      }
+
+      const tl = gsap.timeline({ paused: true });
+
+      // 0.00s - 1.30s: Night study pages & crescent -> sweeping golden arc -> victory crest
+      tl.fromTo(
+        "#s5-night-study",
+        { opacity: 0, x: -20 },
+        { opacity: 1, x: 0, duration: 0.55, ease: "power4.out" },
+        0.05
+      );
+      tl.fromTo(
+        "#s5-lead-line",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" },
+        0.22
+      );
+      tl.fromTo(
+        "#s5-leaf-1",
+        { opacity: 0, y: 18, rotation: -14, transformOrigin: "center center" },
+        { opacity: 0.85, y: 0, rotation: -8, duration: 0.50, ease: "power3.out" },
+        0.42
+      );
+      tl.fromTo(
+        "#s5-leaf-2",
+        { opacity: 0, y: 18, rotation: 10, transformOrigin: "center center" },
+        { opacity: 0.90, y: 0, rotation: 5, duration: 0.50, ease: "power3.out" },
+        0.58
+      );
+      tl.fromTo(
+        "#s5-transform-arc",
+        { strokeDashoffset: 1.1 },
+        { strokeDashoffset: 0, duration: 0.90, ease: "power2.inOut" },
+        0.38
+      );
+      tl.fromTo(
+        "#s5-crest-assembly",
+        { opacity: 0, scale: 0.88, svgOrigin: "800 216" },
+        { opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.35)" },
+        0.95
+      );
+      tl.fromTo(
+        "#s5-dawn-rays",
+        { opacity: 0, scale: 0.86, svgOrigin: "800 216" },
+        { opacity: 1, scale: 1, duration: 0.70, ease: "power4.out" },
+        1.15
+      );
+
+      // Hero Kinetic Headline: ويَبقى فَخرُ الانتصار (1.45s, stagger 0.08s) -> holds 100% motionless
+      tl.fromTo(
+        "#s5-w1",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: "power4.out" },
+        1.45
+      );
+      tl.fromTo(
+        "#s5-w2",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: "power4.out" },
+        1.53
+      );
+      tl.fromTo(
+        "#s5-w3",
+        { opacity: 0, y: 22, filter: "blur(6px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: "power4.out" },
+        1.61
+      );
+      tl.fromTo(
+        "#s5-subcopy",
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+        1.98
+      );
+
+      // Lower-Third #2 Staggered Entrance (1.85s -> holds 5.95s -> exits 7.80s)
+      tl.fromTo(
+        "#s5-lt-bar",
+        { scaleY: 0, opacity: 0, transformOrigin: "center bottom" },
+        { scaleY: 1, opacity: 1, duration: 0.36, ease: "power4.out" },
+        1.85
+      );
+      tl.fromTo(
+        "#s5-lt-panel",
+        { opacity: 0, x: 26 },
+        { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" },
+        1.85
+      );
+      tl.fromTo(
+        "#s5-lt-title",
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.40, ease: "power4.out" },
+        1.98
+      );
+      tl.fromTo(
+        "#s5-lt-role",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.38, ease: "power4.out" },
+        2.11
+      );
+
+      // Ascending golden-emerald sparks across the scene
+      sparks.forEach(function (sp) {
+        tl.fromTo(
+          sp.el,
+          { y: 10 },
+          { y: sp.dy, duration: 8.2, ease: "none" },
+          0.0
+        );
+      });
+
+      // Riser build-up glow starting at localT = 6.936s (riser.ogg!)
+      tl.fromTo(
+        "#s5-dawn-circle",
+        { scale: 1.0, opacity: 1, svgOrigin: "800 216" },
+        { scale: 1.35, opacity: 1, duration: 1.45, ease: "power2.in" },
+        6.94
+      );
+
+      // Lower-Third #2 Fast Clean Exit (7.82s -> 8.10s)
+      tl.fromTo(
+        "#s5-lt-wrap",
+        { opacity: 1, x: 0 },
+        { opacity: 0, x: 24, duration: 0.28, ease: "power3.in", immediateRender: false },
+        7.82
+      );
+
+      // 3-Frame Causal Dip-Cut (8.38s -> 8.49s, ~40% dip before Scene 6!)
+      tl.fromTo(
+        "#s5-dip-veil",
+        { opacity: 0 },
+        { opacity: 0.42, duration: 0.10, ease: "power2.in" },
+        8.38
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene5"] = tl;
+    })();
+  </script>
+</template>

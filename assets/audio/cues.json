@@ -1,0 +1,134 @@
+[
+  {
+    "index": 1,
+    "t": 0.35,
+    "scene": "scene1",
+    "localT": 0.35,
+    "type": "appear",
+    "category": "pop",
+    "file": "assets/audio/sfx/pop.ogg",
+    "gainDb": -8.0,
+    "desc": "ظهور أول إشعار تشتت على الهاتف"
+  },
+  {
+    "index": 2,
+    "t": 1.15,
+    "scene": "scene1",
+    "localT": 1.15,
+    "type": "hover_or_small_ui",
+    "category": "tick",
+    "file": "assets/audio/sfx/tick.ogg",
+    "gainDb": -12.0,
+    "desc": "نبضة عداد الوقت المستنزف"
+  },
+  {
+    "index": 3,
+    "t": 8.133,
+    "scene": "scene2",
+    "localT": -0.067,
+    "type": "scene_cut",
+    "category": "whoosh",
+    "file": "assets/audio/sfx/whoosh.ogg",
+    "gainDb": -9.5,
+    "desc": "انتقال سببي إلى مفتاح قطع الضجيج (قبل القطع بإطارين)"
+  },
+  {
+    "index": 4,
+    "t": 9.05,
+    "scene": "scene2",
+    "localT": 0.85,
+    "type": "click",
+    "category": "click",
+    "file": "assets/audio/sfx/click.ogg",
+    "gainDb": -7.5,
+    "desc": "إغلاق مفتاح الضجيج وإشعال مصباح المكتب الدافئ"
+  },
+  {
+    "index": 5,
+    "t": 17.733,
+    "scene": "scene3",
+    "localT": -0.067,
+    "type": "scene_cut",
+    "category": "whoosh",
+    "file": "assets/audio/sfx/whoosh.ogg",
+    "gainDb": -10.0,
+    "desc": "انتقال إلى حلقة الساعة الواحدة الصافية (قبل القطع بإطارين)"
+  },
+  {
+    "index": 6,
+    "t": 19.9,
+    "scene": "scene3",
+    "localT": 2.1,
+    "type": "hover_or_small_ui",
+    "category": "tick",
+    "file": "assets/audio/sfx/tick.ogg",
+    "gainDb": -10.5,
+    "desc": "قفل حلقة الساعة على 60:00"
+  },
+  {
+    "index": 7,
+    "t": 25.333,
+    "scene": "scene4",
+    "localT": -0.067,
+    "type": "scene_cut",
+    "category": "whoosh",
+    "file": "assets/audio/sfx/whoosh.ogg",
+    "gainDb": -9.5,
+    "desc": "انتقال إلى مخطط النمو التراكمي (قبل القطع بإطارين)"
+  },
+  {
+    "index": 8,
+    "t": 26.2,
+    "scene": "scene4",
+    "localT": 0.8,
+    "type": "appear",
+    "category": "pop",
+    "file": "assets/audio/sfx/pop.ogg",
+    "gainDb": -8.5,
+    "desc": "ظهور عقدة اليوم ١ في مخطط النمو التراكمي"
+  },
+  {
+    "index": 9,
+    "t": 29.6,
+    "scene": "scene4",
+    "localT": 4.2,
+    "type": "success",
+    "category": "pop",
+    "file": "assets/audio/sfx/pop.ogg",
+    "gainDb": -7.5,
+    "desc": "بلوغ قمة اليوم ٣٠ (+37x إتقان وثقة)"
+  },
+  {
+    "index": 10,
+    "t": 36.033,
+    "scene": "scene5",
+    "localT": -0.067,
+    "type": "scene_cut",
+    "category": "whoosh",
+    "file": "assets/audio/sfx/whoosh.ogg",
+    "gainDb": -9.5,
+    "desc": "انتقال إلى مشهد التحول من سهر الليالي لفخر النجاح (قبل القطع بإطارين)"
+  },
+  {
+    "index": 11,
+    "t": 43.036,
+    "scene": "scene5",
+    "localT": 6.936,
+    "type": "build_up",
+    "category": "riser",
+    "file": "assets/audio/sfx/riser.ogg",
+    "gainDb": -7.0,
+    "desc": "تصاعد درامي ينتهي بالضبط عند لحظة الضربة في المشهد 6"
+  },
+  {
+    "index": 12,
+    "t": 45.05,
+    "scene": "scene6",
+    "localT": 0.45,
+    "type": "reveal",
+    "category": "impact",
+    "file": "assets/audio/sfx/impact.ogg",
+    "gainDb": -4.5,
+    "desc": "ضربة الخاتمة النارية المتزامنة مع الكلمة الأولى (افتح كتابك الآن، اصنع مجدك!)"
+  }
+]
